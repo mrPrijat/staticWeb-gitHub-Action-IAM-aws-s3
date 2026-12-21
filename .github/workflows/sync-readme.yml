@@ -16,8 +16,7 @@ jobs:
 
       - name: Download report as README.md
         run: |
-          curl -fsSL "https://github.com/mrPrijat/AWS-Projects-Reports-With-Screenshots/blob/main/staticWeb-gitHub-Action-IAM-aws-s3.md" -o README.md
-
+          curl -fsSL "https://raw.githubusercontent.com/mrPrijat/AWS-Projects-Reports-With-Screenshots/main/staticWeb-gitHub-Action-IAM-aws-s3.md" -o README.md
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
