@@ -1,9 +1,9 @@
-name: Sync README from other repo
+name: Sync README from AWS Reports repo
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: "0 0 * * *"
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,14 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download remote markdown
+      - name: Download report as README.md
         run: |
-          curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/OTHER_REPO/main/path/to/file.md -o README.md
+          curl -fsSL "https://github.com/mrPrijat/AWS-Projects-Reports-With-Screenshots/blob/main/staticWeb-gitHub-Action-IAM-aws-s3.md" -o README.md
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --cached --quiet || git commit -m "Sync README from other repo"
+          git diff --cached --quiet || git commit -m "Sync README from AWS reports repo"
           git push
